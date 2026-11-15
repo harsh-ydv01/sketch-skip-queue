@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Full Menu — QuickBite Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!--
+  IMAGES NEEDED: export each dish photo from Figma as .jpg (about 600x435) into an "images" folder
+  next to this file, using these exact names:
+       images/aloo-paratha.jpg
+       images/idli-sambar.jpg
+       images/masala-dosa.jpg
+       images/poha.jpg
+       images/egg-bhurji-pav.jpg
+       images/veg-momos.jpg
+       images/chicken-momos.jpg
+       images/cheese-momos.jpg
+       images/tandoori-momos.jpg
+       images/paneer-thali.jpg
+       images/mutton-curry-combo.jpg
+       images/chole-bhature.jpg
+       images/rajma-chawal.jpg
+       images/chicken-biryani.jpg
+       images/egg-chicken-roll.jpg
+       images/paneer-tikka-roll.jpg
+       images/double-egg-roll.jpg
+       images/soya-chaap-roll.jpg
+       images/paneer-tikka-sandwich.jpg
+       images/cheese-veg-burger.jpg
+       images/french-fries.jpg
+       images/corn-cheese-maggi.jpg
+       images/samosa-chaat.jpg
+       images/pav-bhaji.jpg
+       images/honey-chilli-potato.jpg
+       images/paneer-patties.jpg
+       images/cold-coffee.jpg
+       images/masala-chai.jpg
+       images/mint-soda.jpg
+       images/mango-lassi.jpg
+-->
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">QuickBite Campus</a>
+            <nav class="main-nav" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="menu.html" class="active" aria-current="page">Menu</a>
+                <a href="order.html">Orders</a>
+                <a href="about.html">About</a>
+            </nav>
+            <label class="header-search"><span class="visually-hidden">Search menu</span>
+        <input type="search" id="hsearch" placeholder="Search menu..." autocomplete="off"></label>
+            <div class="header-actions">
+                <a class="header-avatar" href="login.html" data-auth-link title="Account">QB</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+        <h1 class="visually-hidden">Full Menu</h1>
+        <section class="slot-banner" aria-label="Pickup slot">
+            <div class="slot-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div class="slot-info">
+                <div class="slot-top"><span class="slot-pill">Lunch Break 1 Slot</span><span class="slot-counter">Counter #02 Pickup</span></div>
+                <p class="slot-next">Next slot: 12:15 PM &ndash; 12:30 PM</p>
+                <p class="slot-left">Only 0 spots remaining</p>
+            </div>
+            <div class="slot-actions">
+                <button type="button" class="btn-outline" id="changeSlot">Change Slot</button>
+                <button type="button" class="btn-solid" id="reserveNow">Reserve Now</button>
+            </div>
+        </section>
+
+        <div class="filter-panel">
+            <div class="filter-row">
+                <label class="search">
+          <span class="visually-hidden">Search dishes</span>
+          <input type="search" id="search" placeholder="Search 30+ dishes, beverages, combos..." autocomplete="off">
+        </label>
+                <div class="diet-toggle" role="group" aria-label="Diet filter">
+                    <button type="button" class="diet-btn active" data-diet="all" aria-pressed="true">All</button>
+                    <button type="button" class="diet-btn" data-diet="veg" aria-pressed="false"><i class="dot dot-veg"></i>Pure Veg</button>
+                    <button type="button" class="diet-btn" data-diet="nonveg" aria-pressed="false"><i class="dot dot-nonveg"></i>Non-Veg</button>
+                    <button type="button" class="diet-btn" data-diet="chef" aria-pressed="false"><i class="star">&#9733;</i>Chef's Pick</button>
+                </div>
+                <label class="sort">
+          <span class="visually-hidden">Sort dishes</span>
+          <select id="sort">
+            <option value="order">Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="prep">Fastest Prep</option>
+          </select>
+        </label>
+            </div>
+            <div class="chips" id="chips">
+                <button type="button" class="chip active" data-cat="all" aria-pressed="true">All Menu (30)</button>
+                <button type="button" class="chip" data-cat="breakfast" aria-pressed="false">Quick Breakfast &amp; Parathas (5)</button>
+                <button type="button" class="chip" data-cat="momos" aria-pressed="false">Steamed Dimsums &amp; Momos (4)</button>
+                <button type="button" class="chip" data-cat="rolls" aria-pressed="false">Kathi Rolls &amp; Wraps (4)</button>
+                <button type="button" class="chip" data-cat="curries" aria-pressed="false">Indian Curries &amp; Thalis (5)</button>
+                <button type="button" class="chip" data-cat="burgers" aria-pressed="false">Campus Burgers &amp; Sandwiches (4)</button>
+                <button type="button" class="chip" data-cat="snacks" aria-pressed="false">Evening Snacks &amp; Chaat (4)</button>
+                <button type="button" class="chip" data-cat="drinks" aria-pressed="false">Coolers &amp; Hot Beverages (4)</button>
+            </div>
+        </div>
+
+        <p class="no-results" id="noResults" hidden>No dishes match your search. Try a different filter.</p>
+
+        <section class="menu-section" id="breakfast" data-cat="breakfast" data-title="Quick Breakfast &amp; Parathas">
+            <div class="section-head">
+                <div>
+                    <h2>Quick Breakfast &amp; Parathas</h2>
+                    <p class="section-sub">Hot off the griddle, made fresh for early lectures and quick campus breaks</p>
+                </div>
+                <span class="section-count">5 Options</span>
+            </div>
+            <div class="dish-grid">
+                <article class="dish" data-id="aloo-paratha" data-name="Crispy Aloo Paratha with Curd" data-diet="veg" data-tag="bestseller" data-price="55" data-prep="8" data-order="1" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/aloo-paratha.jpg" alt="Aloo paratha topped with butter, served with curd and chutneys" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-bestseller">Bestseller</span>
+                        <span class="prep">8 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Crispy Aloo Paratha with Curd</h3>
+                        <p class="dish-desc">Whole wheat flatbread stuffed with spiced potato mash, served with chilled curd, pickle and white butter.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹55</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Crispy Aloo Paratha with Curd to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Crispy Aloo Paratha with Curd">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish in-cart" data-id="idli-sambar" data-name="South Indian Idli Sambar (2 pcs)" data-diet="veg" data-tag="healthy" data-price="45" data-prep="5" data-order="2" data-qty="1">
+                    <div class="dish-media">
+                        <img src="images/idli-sambar.jpg" alt="Two soft idlis with sambar and chutneys on a wooden table" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-healthy">Healthy</span>
+                        <span class="prep">5 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">South Indian Idli Sambar (2 pcs)</h3>
+                        <p class="dish-desc">Steamed fermented rice &amp; lentil cakes accompanied by piping hot sambar and coconut chutney.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹45</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add South Indian Idli Sambar (2 pcs) to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of South Indian Idli Sambar (2 pcs)">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="masala-dosa" data-name="Classic Masala Dosa" data-diet="veg" data-tag="" data-price="70" data-prep="9" data-order="3" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/masala-dosa.jpg" alt="Golden masala dosa with sambar and coconut chutney" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">9 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Classic Masala Dosa</h3>
+                        <p class="dish-desc">Crisp crepe folded around spicy tempered onion-potato masala, served with sambar and chutneys.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹70</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Classic Masala Dosa to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Classic Masala Dosa">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="poha" data-name="Poha with Sev &amp; Peanuts" data-diet="veg" data-tag="fav" data-price="35" data-prep="4" data-order="4" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/poha.jpg" alt="Bowl of poha with sev, peanuts and a lime wedge" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-fav">Campus Fav</span>
+                        <span class="prep">4 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Poha with Sev &amp; Peanuts</h3>
+                        <p class="dish-desc">Light turmeric flattened rice tossed with onions, crunchy mustard seeds, peanuts and fresh sev.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹35</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Poha with Sev &amp; Peanuts to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Poha with Sev &amp; Peanuts">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="egg-bhurji-pav" data-name="Egg Bhurji with 2 Pav" data-diet="nonveg" data-tag="" data-price="60" data-prep="6" data-order="5" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/egg-bhurji-pav.jpg" alt="Egg bhurji in a skillet with two buttered pav" loading="lazy" width="600" height="435">
+                        <span class="diet diet-nonveg" role="img" aria-label="Non-vegetarian"><i></i></span>
+                        <span class="prep">6 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Egg Bhurji with 2 Pav</h3>
+                        <p class="dish-desc">Double egg masala scramble sautéed with fresh cilantro, green chilies and onions, with 2 buttered pav.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹60</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Egg Bhurji with 2 Pav to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Egg Bhurji with 2 Pav">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="menu-section" id="momos" data-cat="momos" data-title="Steamed Dimsums &amp; Momos">
+            <div class="section-head">
+                <div>
+                    <h2>Steamed Dimsums &amp; Momos</h2>
+                    <p class="section-sub">Handcrafted parcels served with fiery hot garlic dip &amp; light soy reduction</p>
+                </div>
+                <span class="section-count">4 Options</span>
+            </div>
+            <div class="dish-grid">
+                <article class="dish in-cart" data-id="veg-momos" data-name="Steamed Veg Momos (6 pcs)" data-diet="veg" data-tag="bestseller" data-price="65" data-prep="8" data-order="6" data-qty="1">
+                    <div class="dish-media">
+                        <img src="images/veg-momos.jpg" alt="Steamed veg momos on a stone plate with red dip" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-bestseller">Bestseller</span>
+                        <span class="prep">8 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Steamed Veg Momos (6 pcs)</h3>
+                        <p class="dish-desc">Finely minced cabbage, carrots, spring onions and cottage cheese filling, steamed fresh with a fiery garlic dip.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹65</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Steamed Veg Momos (6 pcs) to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Steamed Veg Momos (6 pcs)">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="chicken-momos" data-name="Steamed Chicken Momos (6 pcs)" data-diet="nonveg" data-tag="fav" data-price="85" data-prep="7" data-order="7" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/chicken-momos.jpg" alt="Chicken momos in a bamboo steamer" loading="lazy" width="600" height="435">
+                        <span class="diet diet-nonveg" role="img" aria-label="Non-vegetarian"><i></i></span>
+                        <span class="tag tag-fav">Campus Fav</span>
+                        <span class="prep">7 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Steamed Chicken Momos (6 pcs)</h3>
+                        <p class="dish-desc">Juicy spiced minced chicken filling steamed fresh, served with zesty red chilli dip.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹85</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Steamed Chicken Momos (6 pcs) to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Steamed Chicken Momos (6 pcs)">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="cheese-momos" data-name="Crispy Cheese Momos (6 pcs)" data-diet="veg" data-tag="" data-price="80" data-prep="8" data-order="8" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/cheese-momos.jpg" alt="Golden fried cheese momos with dips" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">8 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Crispy Cheese Momos (6 pcs)</h3>
+                        <p class="dish-desc">Crisp fried golden parcels packed with melted mozzarella and crumbled cottage cheese.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹80</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Crispy Cheese Momos (6 pcs) to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Crispy Cheese Momos (6 pcs)">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="tandoori-momos" data-name="Tandoori Kurkure Momos" data-diet="veg" data-tag="chef-special" data-price="95" data-prep="10" data-order="9" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/tandoori-momos.jpg" alt="Tandoori kurkure momos in a ceramic bowl" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-chef">Chef Special</span>
+                        <span class="prep">10 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Tandoori Kurkure Momos</h3>
+                        <p class="dish-desc">Cornflake crumb-coated crunchy dumplings drenched in rich smoky tandoori masala.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹95</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Tandoori Kurkure Momos to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Tandoori Kurkure Momos">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="menu-section" id="curries" data-cat="curries" data-title="Indian Curries &amp; Thalis">
+            <div class="section-head">
+                <div>
+                    <h2>Indian Curries &amp; Thalis</h2>
+                    <p class="section-sub">Hearty, wholesome meals engineered for full satiety between study hours</p>
+                </div>
+                <span class="section-count">5 Options</span>
+            </div>
+            <div class="dish-grid">
+                <article class="dish" data-id="paneer-thali" data-name="Paneer Butter Masala Thali" data-diet="veg" data-tag="bestseller" data-price="130" data-prep="10" data-order="10" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/paneer-thali.jpg" alt="Paneer butter masala thali with dal, rotis and salad" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-bestseller">Bestseller</span>
+                        <span class="prep">10 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Paneer Butter Masala Thali</h3>
+                        <p class="dish-desc">Rich cottage cheese gravy, yellow dal, 3 whole-wheat rotis, fragrant jeera rice and fresh salad.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹130</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Paneer Butter Masala Thali to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Paneer Butter Masala Thali">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="mutton-curry-combo" data-name="Mutton Curry Rice Combo" data-diet="nonveg" data-tag="chef-special" data-price="175" data-prep="12" data-order="11" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/mutton-curry-combo.jpg" alt="Mutton curry with rice and rotis" loading="lazy" width="600" height="435">
+                        <span class="diet diet-nonveg" role="img" aria-label="Non-vegetarian"><i></i></span>
+                        <span class="tag tag-chef">Chef Special</span>
+                        <span class="prep">12 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Mutton Curry Rice Combo</h3>
+                        <p class="dish-desc">Slow-cooked homestyle tender goat curry served with steamed basmati rice and onion salad.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹175</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Mutton Curry Rice Combo to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Mutton Curry Rice Combo">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="chole-bhature" data-name="Chole Bhature (2 pcs)" data-diet="veg" data-tag="fav" data-price="85" data-prep="6" data-order="12" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/chole-bhature.jpg" alt="Two bhature with chole, onions and lemon" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-fav">Campus Fav</span>
+                        <span class="prep">6 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Chole Bhature (2 pcs)</h3>
+                        <p class="dish-desc">Deep-fried puffed leavened breads accompanied by spicy slow-cooked chickpea curry.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹85</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Chole Bhature (2 pcs) to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Chole Bhature (2 pcs)">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="rajma-chawal" data-name="Rajma Chawal Comfort Bowl" data-diet="veg" data-tag="" data-price="75" data-prep="5" data-order="13" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/rajma-chawal.jpg" alt="Bowl of rajma chawal with sliced onion" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">5 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Rajma Chawal Comfort Bowl</h3>
+                        <p class="dish-desc">Homestyle Jammu kidney beans stewed with cumin and spices over a bed of steamed rice.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹75</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Rajma Chawal Comfort Bowl to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Rajma Chawal Comfort Bowl">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="chicken-biryani" data-name="Campus Chicken Biryani Bowl" data-diet="nonveg" data-tag="bestseller" data-price="140" data-prep="6" data-order="14" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/chicken-biryani.jpg" alt="Chicken biryani in a clay bowl with raita" loading="lazy" width="600" height="435">
+                        <span class="diet diet-nonveg" role="img" aria-label="Non-vegetarian"><i></i></span>
+                        <span class="tag tag-bestseller">Bestseller</span>
+                        <span class="prep">6 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Campus Chicken Biryani Bowl</h3>
+                        <p class="dish-desc">Fragrant basmati cooked on dum with succulent marinated chicken pieces, served with raita.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹140</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Campus Chicken Biryani Bowl to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Campus Chicken Biryani Bowl">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="menu-section" id="rolls" data-cat="rolls" data-title="Kathi Rolls &amp; Wraps">
+            <div class="section-head">
+                <div>
+                    <h2>Kathi Rolls &amp; Wraps</h2>
+                    <p class="section-sub">Easy on-the-go wraps wrapped in flaky parathas for between-class walks</p>
+                </div>
+                <span class="section-count">4 Options</span>
+            </div>
+            <div class="dish-grid">
+                <article class="dish" data-id="egg-chicken-roll" data-name="Egg Chicken Kathi Roll" data-diet="nonveg" data-tag="bestseller" data-price="90" data-prep="6" data-order="15" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/egg-chicken-roll.jpg" alt="Hand holding an egg chicken kathi roll" loading="lazy" width="600" height="435">
+                        <span class="diet diet-nonveg" role="img" aria-label="Non-vegetarian"><i></i></span>
+                        <span class="tag tag-bestseller">Bestseller</span>
+                        <span class="prep">6 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Egg Chicken Kathi Roll</h3>
+                        <p class="dish-desc">Flaky paratha lined with fried egg, stuffed with tandoori spiced chicken, onions and mint chutney.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹90</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Egg Chicken Kathi Roll to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Egg Chicken Kathi Roll">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="paneer-tikka-roll" data-name="Paneer Tikka Roll" data-diet="veg" data-tag="fav" data-price="80" data-prep="5" data-order="16" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/paneer-tikka-roll.jpg" alt="Paneer tikka roll cut in half on a wooden board" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-fav">Campus Fav</span>
+                        <span class="prep">5 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Paneer Tikka Roll</h3>
+                        <p class="dish-desc">Marinated grilled paneer cubes, crunchy bell peppers, sliced onions and tangy chutney in a paratha wrap.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹80</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Paneer Tikka Roll to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Paneer Tikka Roll">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="double-egg-roll" data-name="Double Egg Cheese Roll" data-diet="nonveg" data-tag="" data-price="70" data-prep="3" data-order="17" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/double-egg-roll.jpg" alt="Double egg cheese roll on a wooden board" loading="lazy" width="600" height="435">
+                        <span class="diet diet-nonveg" role="img" aria-label="Non-vegetarian"><i></i></span>
+                        <span class="prep">3 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Double Egg Cheese Roll</h3>
+                        <p class="dish-desc">Two eggs beaten with herbs and layered with melted cheddar cheese in a flaky paratha.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹70</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Double Egg Cheese Roll to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Double Egg Cheese Roll">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="soya-chaap-roll" data-name="Tandoori Soya Chaap Roll" data-diet="veg" data-tag="" data-price="75" data-prep="7" data-order="18" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/soya-chaap-roll.jpg" alt="Tandoori soya chaap roll held over a tray" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">7 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Tandoori Soya Chaap Roll</h3>
+                        <p class="dish-desc">High-protein tender tandoori soya chunks seasoned with lemon chaat masala, wrapped in a paratha.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹75</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Tandoori Soya Chaap Roll to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Tandoori Soya Chaap Roll">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="menu-section" id="burgers" data-cat="burgers" data-title="Campus Burgers &amp; Sandwiches">
+            <div class="section-head">
+                <div>
+                    <h2>Campus Burgers &amp; Sandwiches</h2>
+                    <p class="section-sub">Freshly grilled paninis, loaded burgers &amp; crunch fries</p>
+                </div>
+                <span class="section-count">4 Options</span>
+            </div>
+            <div class="dish-grid">
+                <article class="dish" data-id="paneer-tikka-sandwich" data-name="Grilled Paneer Tikka Sandwich" data-diet="veg" data-tag="bestseller" data-price="75" data-prep="7" data-order="19" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/paneer-tikka-sandwich.jpg" alt="Grilled paneer tikka sandwich on a plate" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-bestseller">Bestseller</span>
+                        <span class="prep">7 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Grilled Paneer Tikka Sandwich</h3>
+                        <p class="dish-desc">Multi-grain bread toasted crisp with spiced tandoori cottage cheese, mint chutney and melted cheese.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹75</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Grilled Paneer Tikka Sandwich to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Grilled Paneer Tikka Sandwich">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="cheese-veg-burger" data-name="Loaded Cheese Veg Burger" data-diet="veg" data-tag="" data-price="65" data-prep="8" data-order="20" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/cheese-veg-burger.jpg" alt="Loaded cheese veg burger on a wooden board" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">8 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Loaded Cheese Veg Burger</h3>
+                        <p class="dish-desc">Crispy potato-pea patty, melted cheddar slice, caramelized onions and creamy mayo in a toasted bun.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹65</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Loaded Cheese Veg Burger to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Loaded Cheese Veg Burger">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="french-fries" data-name="Crispy French Fries (Peri Peri)" data-diet="veg" data-tag="" data-price="50" data-prep="8" data-order="21" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/french-fries.jpg" alt="Peri peri french fries in a paper cone with a dip" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">8 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Crispy French Fries (Peri Peri)</h3>
+                        <p class="dish-desc">Crinkle-cut potato fries tossed in zesty African bird&#x27;s-eye chilli peri-peri seasoning.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹50</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Crispy French Fries (Peri Peri) to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Crispy French Fries (Peri Peri)">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="corn-cheese-maggi" data-name="Sweet Corn Cheese Maggi" data-diet="veg" data-tag="fav" data-price="48" data-prep="5" data-order="22" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/corn-cheese-maggi.jpg" alt="Bowl of sweet corn cheese Maggi" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-fav">Campus Fav</span>
+                        <span class="prep">5 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Sweet Corn Cheese Maggi</h3>
+                        <p class="dish-desc">Classic campus Maggi masala noodles cooked with juicy golden sweet corn and melted cheese.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹48</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Sweet Corn Cheese Maggi to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Sweet Corn Cheese Maggi">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="menu-section" id="snacks" data-cat="snacks" data-title="Evening Snacks &amp; Chaat">
+            <div class="section-head">
+                <div>
+                    <h2>Evening Snacks &amp; Chaat</h2>
+                    <p class="section-sub">Tangy, sweet, and fiery Indian street foods made under strict canteen hygiene</p>
+                </div>
+                <span class="section-count">4 Options</span>
+            </div>
+            <div class="dish-grid">
+                <article class="dish" data-id="samosa-chaat" data-name="Samosa Chaat with Chutneys" data-diet="veg" data-tag="bestseller" data-price="45" data-prep="4" data-order="23" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/samosa-chaat.jpg" alt="Samosa chaat topped with chutneys and onions" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-bestseller">Bestseller</span>
+                        <span class="prep">4 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Samosa Chaat with Chutneys</h3>
+                        <p class="dish-desc">Crushed Punjabi samosa crowned with spiced chole, sweet tamarind chutney, curd and sev.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹45</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Samosa Chaat with Chutneys to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Samosa Chaat with Chutneys">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="pav-bhaji" data-name="Pav Bhaji (Extra Butter)" data-diet="veg" data-tag="fav" data-price="75" data-prep="5" data-order="24" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/pav-bhaji.jpg" alt="Pav bhaji with butter, onions and lemon" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-fav">Campus Fav</span>
+                        <span class="prep">5 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Pav Bhaji (Extra Butter)</h3>
+                        <p class="dish-desc">Rich mashed mixed vegetable mash with special aromatic spices, paired with butter-toasted pav.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹75</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Pav Bhaji (Extra Butter) to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Pav Bhaji (Extra Butter)">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="honey-chilli-potato" data-name="Honey Chilli Potato" data-diet="veg" data-tag="" data-price="65" data-prep="8" data-order="25" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/honey-chilli-potato.jpg" alt="Bowl of honey chilli potato" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">8 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Honey Chilli Potato</h3>
+                        <p class="dish-desc">Crisp wok-fried potato strips tossed in sweet honey, roasted chilli flakes and sesame seeds.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹65</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Honey Chilli Potato to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Honey Chilli Potato">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="paneer-patties" data-name="Crispy Paneer Patties" data-diet="veg" data-tag="" data-price="30" data-prep="0" data-order="26" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/paneer-patties.jpg" alt="Crispy paneer patty on parchment paper" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">Ready now</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Crispy Paneer Patties</h3>
+                        <p class="dish-desc">Multi-layered oven baked puff pastry pocket packed with spiced cottage cheese filling.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹30</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Crispy Paneer Patties to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Crispy Paneer Patties">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="menu-section" id="drinks" data-cat="drinks" data-title="Coolers &amp; Hot Beverages">
+            <div class="section-head">
+                <div>
+                    <h2>Coolers &amp; Hot Beverages</h2>
+                    <p class="section-sub">Instant hydration and brain-fuel caffeine concoctions</p>
+                </div>
+                <span class="section-count">4 Options</span>
+            </div>
+            <div class="dish-grid">
+                <article class="dish" data-id="cold-coffee" data-name="Thick Cold Coffee w/ Chocolate" data-diet="veg" data-tag="bestseller" data-price="50" data-prep="3" data-order="27" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/cold-coffee.jpg" alt="Thick cold coffee in a glass mug with chocolate drizzle" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-bestseller">Bestseller</span>
+                        <span class="prep">3 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Thick Cold Coffee w/ Chocolate</h3>
+                        <p class="dish-desc">Blended espresso roast with rich creamy dairy, chocolate ganache and a scoop of ice cream.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹50</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Thick Cold Coffee w/ Chocolate to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Thick Cold Coffee w/ Chocolate">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="masala-chai" data-name="Kullad Masala Ginger Chai" data-diet="veg" data-tag="fav" data-price="20" data-prep="0" data-order="28" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/masala-chai.jpg" alt="Masala chai in a clay kullad with cinnamon sticks" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="tag tag-fav">Campus Fav</span>
+                        <span class="prep">Ready now</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Kullad Masala Ginger Chai</h3>
+                        <p class="dish-desc">Authentic Assam tea brewed with freshly crushed ginger, green cardamom and warm spices.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹20</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Kullad Masala Ginger Chai to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Kullad Masala Ginger Chai">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="mint-soda" data-name="Fresh Lime Mint Soda" data-diet="veg" data-tag="" data-price="30" data-prep="2" data-order="29" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/mint-soda.jpg" alt="Fresh lime mint soda in a tall glass" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">2 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Fresh Lime Mint Soda</h3>
+                        <p class="dish-desc">Fizzy club soda with freshly hand-squeezed citrus juice, crushed mint and a pinch of black salt.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹30</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Fresh Lime Mint Soda to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Fresh Lime Mint Soda">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="dish" data-id="mango-lassi" data-name="Creamy Alphonso Mango Lassi" data-diet="veg" data-tag="" data-price="45" data-prep="3" data-order="30" data-qty="0">
+                    <div class="dish-media">
+                        <img src="images/mango-lassi.jpg" alt="Creamy mango lassi in a glass" loading="lazy" width="600" height="435">
+                        <span class="diet diet-veg" role="img" aria-label="Vegetarian"><i></i></span>
+                        <span class="prep">3 min prep</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-name">Creamy Alphonso Mango Lassi</h3>
+                        <p class="dish-desc">Churned thick yogurt blended with real Alphonso mango pulp, saffron and chopped pistachios.</p>
+                        <div class="dish-foot">
+                            <div class="price-block">
+                                <span class="price-label">Campus Price</span>
+                                <span class="price">₹45</span>
+                            </div>
+                            <button type="button" class="add-btn" aria-label="Add Creamy Alphonso Mango Lassi to cart">+ Add</button>
+                            <div class="stepper" role="group" aria-label="Quantity of Creamy Alphonso Mango Lassi">
+                                <button type="button" class="step-minus" aria-label="Decrease quantity">&minus;</button>
+                                <span class="step-qty" aria-live="polite">1</span>
+                                <button type="button" class="step-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <aside class="cart-bar" id="cartBar" aria-label="Your cart">
+        <div class="cart-inner">
+            <div class="cart-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+            </div>
+            <div class="cart-info">
+                <span class="cart-count" id="cartCount">0 items in your cart</span>
+                <span class="cart-sub" id="cartSub">Ready for pickup at Counter #02</span>
+            </div>
+            <a class="cart-btn" id="cartBtn" href="mycart.html">View Your Cart (0 items) &rarr;</a>
+        </div>
+    </aside>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <span class="brand">QuickBite Campus</span>
+                <span class="copy">&copy; 2024 QuickBite Campus. All Rights Reserved.</span>
+            </div>
+            <nav aria-label="Footer">
+                <a href="index.html">University Portal</a>
+                <a href="footer.html">Privacy Policy</a>
+                <a href="about.html">Contact Support</a>
+                <a href="footer.html">Terms of Service</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="menu.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — QuickBite Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a href="index.html" class="brand">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 2v8M4 2v5a3 3 0 0 0 6 0V2M17 2c-2.2 0-4 2.5-4 6s1.8 6 4 6M17 2v20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> QuickBite Campus
+            </a>
+            <nav class="main-nav">
+                <a href="menu.html">Menu</a>
+                <a href="order.html">Orders</a>
+                <a href="about.html">About</a>
+            </nav>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-left:auto;"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div class="avatar">RP</div>
+        </div>
+    </header>
+
+    <main class="wrap checkout-page">
+        <h1>Checkout</h1>
+
+        <div class="checkout-grid">
+
+            <section class="panel">
+                <h2 class="panel-title">Order Summary</h2>
+
+                <div class="order-line">
+                    <img src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=120&q=80" alt="Veg momos" class="order-thumb">
+                    <div class="order-line-info">
+                        <p class="order-item-name">Veg momos</p>
+                        <p class="order-item-qty">Qty: 2</p>
+                    </div>
+                    <span class="order-item-price">₹78</span>
+                </div>
+
+                <div class="order-totals">
+                    <div class="total-row"><span>Subtotal</span><span>₹156</span></div>
+                    <div class="total-row"><span>Tax</span><span>₹7.8</span></div>
+                    <div class="total-row total-row-final"><span>Total</span><span>₹163.8</span></div>
+                </div>
+
+                <div class="pickup-slot-section">
+                    <h2 class="panel-title">Pickup Slot</h2>
+                    <p class="panel-sub">Select a time to grab your food between classes.</p>
+                    <div class="slot-options">
+                        <button class="slot-pill active">12:15 PM</button>
+                        <button class="slot-pill">12:30 PM</button>
+                        <button class="slot-pill">12:45 PM</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2 class="panel-title">Payment Method</h2>
+
+                <div class="payment-options">
+                    <label class="payment-option selected">
+          <input type="radio" name="payment" checked>
+          <span class="radio-dot"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M2 10h20" stroke="currentColor" stroke-width="1.8"/></svg>
+          Cash on delivery
+        </label>
+                    <label class="payment-option">
+          <input type="radio" name="payment">
+          <span class="radio-dot"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M2 10h20" stroke="currentColor" stroke-width="1.8"/></svg>
+          Credit/Debit Card
+        </label>
+                    <label class="payment-option">
+          <input type="radio" name="payment">
+          <span class="radio-dot"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8h16M4 16h16M9 4 4 8l5 4M15 20l5-4-5-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          UPI
+        </label>
+                </div>
+
+                <a href="order-confirmation.html" class="btn btn-primary btn-block pay-btn">Pay &amp; Confirm Order (₹163.8)</a>
+                <p class="secure-note">🔒 Secure Payment</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <p class="brand" style="font-size:17px;">QuickBite Campus</p>
+                <p class="footer-copy">© 2024 QuickBite Campus. All Rights Reserved.</p>
+            </div>
+            <nav class="footer-links">
+                <a href="#">University Portal</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact Support</a>
+                <a href="#">Terms of Service</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed — QuickBite Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="order-confirmation.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a href="index.html" class="brand">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 2v8M4 2v5a3 3 0 0 0 6 0V2M17 2c-2.2 0-4 2.5-4 6s1.8 6 4 6M17 2v20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> QuickBite Campus
+            </a>
+            <nav class="main-nav" style="margin-left:auto;">
+                <a href="menu.html">Menu</a>
+                <a href="order.html">Orders</a>
+                <a href="about.html">About</a>
+            </nav>
+            <div class="avatar">AY</div>
+        </div>
+    </header>
+
+    <main class="confirm-page">
+        <div class="wrap confirm-wrap">
+
+            <!-- Top status card -->
+            <section class="status-card">
+                <div class="status-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="#C1440E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h1>Order Confirmed!</h1>
+                <p class="status-sub">Payment of ₹163.80 was successful. The kitchen has received your order.</p>
+
+                <div class="tracker">
+                    <div class="tracker-step done">
+                        <span class="step-dot">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+                        <p class="step-label">Order Placed</p>
+                        <p class="step-meta">12:05 PM</p>
+                    </div>
+                    <span class="tracker-line filled"></span>
+                    <div class="tracker-step active">
+                        <span class="step-dot">2</span>
+                        <p class="step-label">Preparing</p>
+                        <p class="step-meta accent">In Kitchen</p>
+                    </div>
+                    <span class="tracker-line"></span>
+                    <div class="tracker-step">
+                        <span class="step-dot">3</span>
+                        <p class="step-label">Ready for Pickup</p>
+                        <p class="step-meta">Slot 12:15 PM</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="confirm-grid">
+
+                <!-- Pickup Pass -->
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2 class="panel-title">Pickup Pass</h2>
+                        <span class="status-pill">PRE-ORDER ACTIVE</span>
+                    </div>
+
+                    <div class="slot-box">
+                        <div class="slot-box-left">
+                            <p class="slot-box-label">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>                                SCHEDULED PICKUP SLOT
+                            </p>
+                            <p class="slot-box-time">12:15 PM – 12:30 PM</p>
+                            <p class="slot-box-loc">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>                                BMU Sketch Cafe — Counter 2
+                            </p>
+                        </div>
+                        <span class="counter-badge">COUNTER<br>#02</span>
+                    </div>
+
+                    <div class="qr-box">
+                        <svg viewBox="0 0 120 120" class="qr-svg" aria-label="Pickup QR code">
+            <rect x="0" y="0" width="120" height="120" fill="#FFFFFF"/>
+            <rect x="6" y="6" width="26" height="26" fill="none" stroke="#1F1B18" stroke-width="5"/>
+            <rect x="14" y="14" width="10" height="10" fill="#C1440E"/>
+            <rect x="88" y="6" width="26" height="26" fill="none" stroke="#1F1B18" stroke-width="5"/>
+            <rect x="96" y="14" width="10" height="10" fill="#1F1B18"/>
+            <rect x="6" y="88" width="26" height="26" fill="none" stroke="#1F1B18" stroke-width="5"/>
+            <rect x="14" y="96" width="10" height="10" fill="#C1440E"/>
+            <rect x="44" y="8" width="8" height="8" fill="#1F1B18"/>
+            <rect x="60" y="8" width="8" height="8" fill="#1F1B18"/>
+            <rect x="44" y="24" width="8" height="8" fill="#C1440E"/>
+            <rect x="76" y="44" width="8" height="8" fill="#1F1B18"/>
+            <rect x="92" y="44" width="8" height="8" fill="#1F1B18"/>
+            <rect x="60" y="52" width="8" height="8" fill="#1F1B18"/>
+            <rect x="44" y="60" width="8" height="8" fill="#C1440E"/>
+            <rect x="76" y="60" width="8" height="8" fill="#1F1B18"/>
+            <rect x="8" y="52" width="8" height="8" fill="#1F1B18"/>
+            <rect x="24" y="60" width="8" height="8" fill="#1F1B18"/>
+            <rect x="44" y="76" width="8" height="8" fill="#1F1B18"/>
+            <rect x="60" y="84" width="8" height="8" fill="#1F1B18"/>
+            <rect x="76" y="92" width="8" height="8" fill="#C1440E"/>
+            <rect x="92" y="76" width="8" height="8" fill="#1F1B18"/>
+            <rect x="60" y="100" width="8" height="8" fill="#1F1B18"/>
+            <rect x="92" y="100" width="8" height="8" fill="#1F1B18"/>
+          </svg>
+                        <p class="token-id">TOKEN #412</p>
+                        <p class="token-hint">Show this QR code or Token # at the express pickup counter to claim your food.</p>
+                    </div>
+
+                    <dl class="meta-list">
+                        <div><dt>Order Reference</dt>
+                            <dd>#QBC-89421</dd>
+                        </div>
+                        <div><dt>Student Account</dt>
+                            <dd>Anant Yadav (BMU 25CSE)</dd>
+                        </div>
+                        <div><dt>Payment Mode</dt>
+                            <dd>UPI Instant (ID: **@okxbi)</dd>
+                        </div>
+                        <div><dt>Transaction Status</dt>
+                            <dd class="status-done"><span class="status-dot"></span>Completed / Paid</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <!-- Receipt -->
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2 class="panel-title">Receipt &amp; Items</h2>
+                        <span class="items-count">2 Items</span>
+                    </div>
+
+                    <div class="receipt-item">
+                        <span class="item-icon">🥟</span>
+                        <div class="item-info">
+                            <p class="item-name">Veg Momos (6pcs)</p>
+                            <p class="item-desc">Steamed dumplings with spicy dip</p>
+                            <p class="item-qty">Qty: 2</p>
+                        </div>
+                        <div class="item-price">
+                            <p class="price-main">₹156.00</p>
+                            <p class="price-each">₹78.00 each</p>
+                        </div>
+                    </div>
+
+                    <div class="receipt-item">
+                        <span class="item-icon">🍵</span>
+                        <div class="item-info">
+                            <p class="item-name">Mint &amp; Garlic Chutney</p>
+                            <p class="item-desc">Extra condiments pack</p>
+                            <p class="item-qty">Qty: 1</p>
+                        </div>
+                        <div class="item-price">
+                            <p class="price-main">₹0.00</p>
+                            <p class="price-each">Complimentary</p>
+                        </div>
+                    </div>
+
+                    <div class="receipt-totals">
+                        <div class="total-row"><span>Item Subtotal</span><span>₹156.00</span></div>
+                        <div class="total-row"><span>Campus Tax &amp; GST (5%)</span><span>₹7.80</span></div>
+                        <div class="total-row"><span>Packaging / Takeaway</span><span class="free-tag">FREE</span></div>
+                        <div class="total-row total-final"><span>Total Paid</span><span>₹163.80</span></div>
+                    </div>
+
+                    <div class="receipt-actions">
+                        <a href="menu.html" class="btn btn-primary" id="back-to-menu-btn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12l6-6M5 12l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to Menu
+                        </a>
+                        <button type="button" class="btn btn-ghost" id="download-receipt-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Receipt
+          </button>
+                    </div>
+                </section>
+
+            </div>
+
+            <div class="help-bar">
+                <span>Need to modify dietary request or allergy notice for this order?</span>
+                <a href="tel:204" class="eyebrow-link">Contact Sketch Desk (Ext. 204) →</a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <p class="brand" style="font-size:17px;">QuickBite Campus</p>
+                <p class="footer-copy">© 2024 QuickBite Campus. All Rights Reserved.</p>
+            </div>
+            <nav class="footer-links">
+                <a href="#">University Portal</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact Support</a>
+                <a href="#">Terms of Service</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // "Back to Menu" is a real link (href="menu.html") — it works with no JS needed.
+        // "Receipt" builds a plain-text receipt from the order details on this page
+        // and downloads it as a .txt file, entirely client-side (no server required).
+        document.getElementById('download-receipt-btn').addEventListener('click', function() {
+            const lines = [
+                'QUICKBITE CAMPUS — ORDER RECEIPT',
+                '================================',
+                'Order Reference : #QBC-89421',
+                'Student Account : Anant Yadav (BMU 25CSE)',
+                'Payment Mode    : UPI Instant (ID: **@okxbi)',
+                'Status          : Completed / Paid',
+                '',
+                'Pickup Slot     : 12:15 PM - 12:30 PM',
+                'Location        : BMU Sketch Cafe - Counter 2',
+                'Token           : #412',
+                '',
+                'ITEMS',
+                '--------------------------------',
+                'Veg Momos (6pcs)      x2   Rs.156.00',
+                'Mint & Garlic Chutney x1   Rs.0.00 (Complimentary)',
+                '',
+                'Item Subtotal              Rs.156.00',
+                'Campus Tax & GST (5%)      Rs.7.80',
+                'Packaging / Takeaway       FREE',
+                '--------------------------------',
+                'TOTAL PAID                 Rs.163.80',
+                '',
+                'Thank you for ordering with QuickBite Campus!'
+            ];
+
+            const blob = new Blob([lines.join('\n')], {
+                type: 'text/plain'
+            });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'QuickBite-Receipt-QBC-89421.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+
+</body>
+
+</html>

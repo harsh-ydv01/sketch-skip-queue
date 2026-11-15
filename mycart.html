@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Cart — QuickBite Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mycart.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!--
+  IMAGES: the cart shows the same dish photos as the menu page (images/veg-momos.jpg,
+  images/paneer-tikka-roll.jpg, images/idli-sambar.jpg ...). Export them once from Figma
+  into the "images" folder and both pages use them.
+-->
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">QuickBite Campus</a>
+            <nav class="main-nav" aria-label="Main">
+                <a href="menu.html">Menu</a>
+                <a href="order.html">Orders</a>
+                <a href="mycart.html" class="active" aria-current="page">Cart</a>
+                <a href="about.html">About</a>
+            </nav>
+            <div class="header-tools">
+                <label class="header-search">
+          <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <span class="visually-hidden">Search menu</span>
+          <input type="search" id="hsearch" placeholder="Search menu..." autocomplete="off">
+        </label>
+                <a class="cart-link" href="mycart.html" aria-label="Cart">
+                    <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/><path d="M2 3h3l2.7 12h10.6L21 7H6"/></svg>
+                    <i class="cart-dot" id="cartDot" hidden></i>
+                </a>
+                <a class="header-avatar" href="login.html" data-auth-link title="Account">QB</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="crumbs">
+            <nav aria-label="Breadcrumb">
+                <a href="menu.html"><svg class="ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3v8a2 2 0 0 0 4 0V3M8 11v10M17 3c-2 1-3 4-3 7h3v11"/></svg>Menu</a>
+                <span class="slash">/</span>
+                <span class="here">My Cart</span>
+            </nav>
+            <a class="add-more" href="menu.html">&larr; Add More Items</a>
+        </div>
+
+        <h1>My Cart <small id="titleCount">(3 Items)</small></h1>
+        <p class="lead">Review your pre-order dishes, customize portions, and confirm pickup window before payment.</p>
+
+        <section class="slot" aria-label="Pickup slot">
+            <span class="slot-ico"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div class="slot-info">
+                <p class="slot-top"><b>Lunch Break 1 Slot (12:15 PM &ndash; 12:30 PM)</b> <span class="slot-chip">Counter #02 &bull; BMU Sketch Cafe</span></p>
+                <p class="slot-sub"><i class="rdot"></i>Kitchen ready for 12:15 PM batch &bull; Estimated wait: &lt; 2 mins</p>
+            </div>
+            <button type="button" class="slot-btn" id="changeSlot">Change Slot</button>
+        </section>
+
+        <div class="layout" id="layout">
+            <div class="left">
+                <section class="card items-card" aria-label="Cart items">
+                    <ul class="items" id="items"></ul>
+                </section>
+
+                <section class="card notes-card">
+                    <label class="notes-label" for="notes">
+            <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l3-4"/></svg>
+            Special Cooking Instructions
+          </label>
+                    <input type="text" id="notes" maxlength="120" placeholder="e.g. Less spicy, extra green chutney, pack momos separately">
+                    <label class="cutlery">
+            <input type="checkbox" id="cutlery" checked>
+            <span class="box" aria-hidden="true"></span>
+            <span class="cutlery-text">
+              <b><svg class="ic leaf" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c0 9-5 15-13 15-1-8 4-15 13-15zM4 20c3-5 6-8 10-10"/></svg>Don't send plastic cutlery</b>
+              <em>Eco Campus Initiative &bull; Helps reduce single-use cafeteria waste</em>
+            </span>
+          </label>
+                </section>
+
+                <section class="card pay-card">
+                    <div class="pay-top">
+                        <div>
+                            <p class="pay-label">Total Payable Now</p>
+                            <p class="pay-total" id="payTotal">₹250</p>
+                        </div>
+                        <a href="PaymentPortal.html" class="pay-btn" id="payBtn" role="button">
+                            <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            <span id="payBtnText">Proceed to Pay ₹250</span>
+                            <svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    </div>
+                    <div class="pay-foot">
+                        <span class="secure"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Secure Campus UPI / Card / Wallet / Net Banking</span>
+                        <button type="button" class="save-later" id="saveLater">
+              <svg class="ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Save Cart for Later</button>
+                    </div>
+                </section>
+
+                <section class="perks" aria-label="Our promises">
+                    <div class="perk"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v8a2 2 0 0 0 4 0V3M8 11v10M17 3c-2 1-3 4-3 7h3v11"/></svg>
+                        <div>
+                            <h3>Freshly Prepared</h3>
+                            <p>Cooked within 5 mins of your designated time window.</p>
+                        </div>
+                    </div>
+                    <div class="perk"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2M14 20h2"/></svg>
+                        <div>
+                            <h3>Zero Line Pickup</h3>
+                            <p>Instant QR token scan at Counter #02 pickup shelf.</p>
+                        </div>
+                    </div>
+                    <div class="perk"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12M6 9h12M9 4c5 0 7 2 7 5s-2 5-7 5h-1l8 6"/></svg>
+                        <div>
+                            <h3>100% Refundable</h3>
+                            <p>Instant cafeteria credit if prep delayed over 5 mins.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="right" aria-label="Bill details">
+                <section class="card bill">
+                    <div class="bill-head">
+                        <h2>Bill Details</h2>
+                        <svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+                    <dl class="bill-rows">
+                        <div><dt id="itemTotalLabel">Item Total (3 items)</dt>
+                            <dd id="itemTotal">₹255</dd>
+                        </div>
+                        <div><dt>Campus Packaging &amp; Eco Box <span class="info" title="Compostable boxes and bags used for your order">i</span></dt>
+                            <dd id="packFee">₹10</dd>
+                        </div>
+                        <div class="green"><dt><svg class="ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> Student Canteen Subsidy</dt>
+                            <dd id="subsidy">-₹15</dd>
+                        </div>
+                        <div><dt>Platform / Convenience Fee</dt>
+                            <dd class="free">FREE (₹0)</dd>
+                        </div>
+                    </dl>
+                    <div class="bill-total"><span>Total to Pay</span><strong id="billTotal">₹250</strong></div>
+                    <p class="saved" id="saved">&#127881; You saved ₹15 on this campus order!</p>
+                    <div class="coupon">
+                        <svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>
+                        <span>CAMPUS10</span><b>Applied</b>
+                    </div>
+                </section>
+
+                <section class="pass">
+                    <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>
+                    <div>
+                        <h3>Quick Pickup Pass Active</h3>
+                        <p>Show your digital token on your campus app at Counter #02 to pick up hot meals in seconds without queuing.</p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <section class="empty" id="empty" hidden>
+            <h2>Your cart is empty</h2>
+            <p>Add a few dishes from the menu and they will show up here.</p>
+            <a class="pay-btn" href="menu.html">Browse the Menu</a>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="f-brand">QuickBite Campus</p>
+                <p class="copy">&copy; 2024 QuickBite Campus. All Rights Reserved.</p>
+            </div>
+            <nav aria-label="Footer">
+                <a href="policies.html#portal">University Portal</a>
+                <a href="policies.html#privacy">Privacy Policy</a>
+                <a href="policies.html#support">Contact Support</a>
+                <a href="policies.html#terms">Terms of Service</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="mycart.js"></script>
+    <script src="auth_local.js"></script>
+    <script>
+        // Open the payment page when "Proceed to Pay" is clicked
+        (function() {
+            var btn = document.getElementById('payBtn');
+            if (btn) btn.addEventListener('click', function() {
+                window.location.href = 'PaymentPortal.html';
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+/* ==========================================================================
+   QuickBite Campus — Checkout page styles
+   Color palette used:
+     #C1440E  — primary orange (active slot pill, selected payment border,
+                 focus states, final total price, pay button)
+     #A23A0C  — orange dark (hover states)
+     #FCE9DC  — orange light (selected payment option background)
+     #1F1B18  — ink (headings, item names, totals)
+     #5B5450  — ink soft (secondary text, labels, subtotal rows)
+     #E7E1DA  — line (borders, dividers)
+     #FFFFFF  — white (panel backgrounds, card backgrounds)
+   ========================================================================== */
+
+.checkout-page {
+    padding: 40px 32px 80px;
+}
+
+.checkout-page h1 {
+    font-size: 30px;
+    margin-bottom: 28px;
+    color: #1F1B18;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel {
+    border: 1px solid #E7E1DA;
+    border-radius: 16px;
+    padding: 26px 28px;
+    background: #FFFFFF;
+}
+
+.panel-title {
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: #1F1B18;
+}
+
+.panel-sub {
+    font-size: 13.5px;
+    color: #5B5450;
+    margin: 4px 0 16px;
+}
+
+
+/* ---------- Order line ---------- */
+
+.order-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #E7E1DA;
+}
+
+.order-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex: none;
+}
+
+.order-line-info {
+    flex: 1;
+}
+
+.order-item-name {
+    font-weight: 600;
+    font-size: 14.5px;
+    margin: 0 0 3px;
+    color: #1F1B18;
+}
+
+.order-item-qty {
+    font-size: 12.5px;
+    color: #5B5450;
+    margin: 0;
+}
+
+.order-item-price {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: #1F1B18;
+}
+
+
+/* ---------- Totals ---------- */
+
+.order-totals {
+    margin-bottom: 28px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #5B5450;
+    padding: 6px 0;
+}
+
+.total-row-final {
+    border-top: 1px solid #E7E1DA;
+    margin-top: 8px;
+    padding-top: 14px;
+    font-weight: 700;
+    font-size: 17px;
+    color: #1F1B18;
+}
+
+.total-row-final span:last-child {
+    color: #C1440E;
+}
+
+
+/* ---------- Pickup slot ---------- */
+
+.slot-options {
+    display: flex;
+    gap: 10px;
+}
+
+.slot-pill {
+    flex: 1;
+    border: 1px solid #E7E1DA;
+    background: #FFFFFF;
+    color: #1F1B18;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 0;
+    border-radius: 10px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.slot-pill:hover {
+    border-color: #C1440E;
+}
+
+.slot-pill.active {
+    background: #C1440E;
+    color: #FFFFFF;
+    border-color: #C1440E;
+}
+
+
+/* ---------- Payment options ---------- */
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #E7E1DA;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    color: #5B5450;
+}
+
+.payment-option input {
+    display: none;
+}
+
+.payment-option .radio-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #E7E1DA;
+    flex: none;
+    position: relative;
+}
+
+.payment-option.selected {
+    border-color: #C1440E;
+    background: #FCE9DC;
+    color: #1F1B18;
+}
+
+.payment-option.selected .radio-dot {
+    border-color: #C1440E;
+}
+
+.payment-option.selected .radio-dot::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #C1440E;
+}
+
+.pay-btn {
+    padding: 15px 0;
+    font-size: 15.5px;
+}
+
+.secure-note {
+    text-align: center;
+    font-size: 12.5px;
+    color: #5B5450;
+    margin: 12px 0 0;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .main-nav {
+        display: none;
+    }
+    .checkout-page {
+        padding: 24px 16px 60px;
+    }
+    .panel {
+        padding: 20px;
+    }
+}
