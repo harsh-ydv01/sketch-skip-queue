@@ -1,0 +1,74 @@
+[
+  {
+    "orderId": "QB-84920",
+    "token": 42,
+    "studentName": "Anant Yadav",
+    "studentEmail": "anant.yadav.25cse@bmu.edu.in",
+    "items": [
+      {
+        "id": "veg-momos",
+        "name": "Steamed Veg Momos (6 pcs)",
+        "qty": 2,
+        "price": 65
+      },
+      {
+        "id": "paneer-tikka-roll",
+        "name": "Paneer Tikka Roll",
+        "qty": 1,
+        "price": 80
+      },
+      {
+        "id": "idli-sambar",
+        "name": "South Indian Idli Sambar (2 pcs)",
+        "qty": 1,
+        "price": 45
+      }
+    ],
+    "subtotal": 255,
+    "packagingFee": 10,
+    "subsidy": 15,
+    "total": 250,
+    "slot": "Lunch Slot 1 (12:15 PM – 12:30 PM)",
+    "counter": "Counter #02 • Picked Up & Completed",
+    "paymentMethod": "Paid via UPI (GPAY-CAMPUS-770)",
+    "status": "done",
+    "month": "this",
+    "notes": "Pack momos separately, extra spicy roll",
+    "noCutlery": true,
+    "placedAt": "Placed Today, 12:04 PM",
+    "createdAt": "2026-11-18T17:00:04.167Z"
+  },
+  {
+    "orderId": "QB-84311",
+    "token": 19,
+    "studentName": "Anant Yadav",
+    "studentEmail": "anant.yadav.25cse@bmu.edu.in",
+    "items": [
+      {
+        "id": "paneer-paratha",
+        "name": "Crispy Golden Paneer Paratha",
+        "qty": 2,
+        "price": 80
+      },
+      {
+        "id": "masala-chai",
+        "name": "Masala Chai (Kulhad)",
+        "qty": 2,
+        "price": 20
+      }
+    ],
+    "subtotal": 200,
+    "packagingFee": 10,
+    "subsidy": 10,
+    "total": 200,
+    "slot": "Evening Snack Slot",
+    "counter": "Counter #01 (Newcafe Express) • Picked Up",
+    "paymentMethod": "Paid via UPI (PAYTM-WALLET)",
+    "status": "done",
+    "month": "this",
+    "notes": "",
+    "noCutlery": true,
+    "placedAt": "Yesterday, 4:15 PM",
+    "createdAt": "2026-11-17T17:00:04.168Z"
+  }
+]
