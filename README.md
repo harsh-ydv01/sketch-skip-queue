@@ -8,10 +8,10 @@
 
 | Name | Roll |
 |------|------|
-| Tanuj | 25CSE |
-| Harsh | 25CSE |
-| Taksh Mehlawat | 25CSE |
-| Paras Yadav | 25CSE |
+| Tanuj | 250589 |
+| Harsh | 250386 |
+| Taksh Mehlawat | 250582 |
+| Paras Yadav | 250480 |
 
 ---
 
@@ -24,9 +24,9 @@ quickbite-campus-fullstack/
 +-- .env                   ? MongoDB URI & PORT (not committed)
 +-- .env.example           ? Template for .env
 +-- data/
-¦   +-- menu.json          ? Local JSON fallback for menu
-¦   +-- orders.json        ? Local JSON fallback for orders
-¦   +-- users.json         ? Local JSON fallback for users (not committed)
+Â¦   +-- menu.json          ? Local JSON fallback for menu
+Â¦   +-- orders.json        ? Local JSON fallback for orders
+Â¦   +-- users.json         ? Local JSON fallback for users (not committed)
 +-- index.html             ? Home page (live weather banner via External API)
 +-- menu.html / menu.css / Menu.js
 +-- mycart.html / mycart.css / mycart.js
@@ -65,7 +65,7 @@ Server starts at **http://localhost:3000**
 
 ## Course Evaluation Requirements
 
-### Module 1 — External API Integration
+### Module 1 â€” External API Integration
 Calls two real third-party APIs and exposes them via Express routes:
 
 | Endpoint | External API Used |
@@ -77,7 +77,7 @@ The home page (`index.html`) shows a live weather strip using `/api/external/wea
 
 ---
 
-### Module 2 — Node.js & Express Server
+### Module 2 â€” Node.js & Express Server
 | Endpoint | Description |
 |----------|-------------|
 | `GET /` | Serves `index.html` |
@@ -86,7 +86,7 @@ The home page (`index.html`) shows a live weather strip using `/api/external/wea
 
 ---
 
-### Module 3 — Local JSON File APIs (CRUD)
+### Module 3 â€” Local JSON File APIs (CRUD)
 | Endpoint | Description |
 |----------|-------------|
 | `GET /api/json/menu` | Read `data/menu.json` |
@@ -98,7 +98,7 @@ The home page (`index.html`) shows a live weather strip using `/api/external/wea
 
 ---
 
-### Module 4 — MongoDB Atlas CRUD
+### Module 4 â€” MongoDB Atlas CRUD
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/api/menu` | GET | List all menu items from MongoDB |
@@ -112,7 +112,7 @@ The home page (`index.html`) shows a live weather strip using `/api/external/wea
 | `/api/auth/signup` | POST | Register user |
 | `/api/auth/login` | POST | Login user |
 
-**Database:** MongoDB Atlas — `quickbite_campus` database  
+**Database:** MongoDB Atlas â€” `quickbite_campus` database  
 Collections: `menuitems`, `orders`, `users`
 
 ---
